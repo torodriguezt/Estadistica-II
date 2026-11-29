@@ -293,6 +293,9 @@ def graficar_ice_por_grupo(modelo, X, variable, grupo, n=300, semilla=SEMILLA):
         r = disp.pd_results[0]
         promedios[valor] = pd.Series(r["average"][0] - r["average"][0][0],
                                      index=r["grid_values"][0])
+    # Cada llamada ajusta el eje vertical a su grupo: se amplía para que quepan todos.
+    ax.relim()
+    ax.autoscale(axis="y")
     plt.show()
     return pd.DataFrame(promedios)
 
